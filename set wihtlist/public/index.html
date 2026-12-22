@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATLAS RP WHITELIST — Character Identity</title>
+  <style>
+    :root {
+      --bg: #0b0b0c;
+      --card: #121213;
+      --input-bg: #18181a;
+      --border: #2a2a2e;
+      --border-focus: #3f3ce7;
+      --accent: #4455ef;
+      --accent-dark: #26357a;
+      --accent-dark-hover: #323096;
+      --text: #f3f4f6;
+      --muted: #8b8d94;
+      --ok: #22c55e;
+      --err: #445eef;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      padding: 28px 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 980px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 22px 26px 26px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .step-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: #141b2b;
+      border: 1px solid #222a59;
+      color: #7371f8;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .header-left h1 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .header-right {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Section Titles */
+    .section-title {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 22px 0 12px;
+    }
+
+    /* Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px 20px;
+    }
+    @media (max-width: 700px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+    }
+    .label-en { color: #d1d5db; font-weight: 500; }
+    .label-ar { color: var(--muted); direction: rtl; }
+
+    input[type="text"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 11px 13px;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+    input[type="text"]:focus,
+    input[type="date"]:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--border-focus);
+    }
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      filter: invert(0.7);
+      cursor: pointer;
+    }
+
+    /* Sliders */
+    .slider-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      flex: 1;
+      height: 5px;
+      border-radius: 999px;
+      background: #2f2f35;
+      outline: none;
+      cursor: pointer;
+    }
+      input[type="range"]::-webkit-slider-thumb {
+     -webkit-appearance: none;
+     appearance: none;
+     width: 14px;
+     height: 14px;
+     border-radius: 50%;
+     background: #3b82f6;
+     border: 2px solid #93c5fd;
+     cursor: pointer;
+    }
+
+     input[type="range"]::-moz-range-thumb {
+     width: 14px;
+     height: 14px;
+     border-radius: 50%;
+     background: #3b82f6;
+     border: 2px solid #93c5fd;
+     cursor: pointer;
+    }
+    .stat-box {
+      min-width: 78px;
+      padding: 8px 10px;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .stat-box span {
+      color: var(--muted);
+      font-weight: 400;
+      font-size: 12px;
+      margin-left: 2px;
+    }
+
+    /* Backstory */
+    textarea {
+      min-height: 145px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+    .char-counter {
+      text-align: right;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .char-counter.valid { color: var(--ok); }
+    .char-counter.invalid { color: var(--err); }
+
+    /* Footer */
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .footer-note {
+      flex: 1;
+      min-width: 260px;
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .footer-note .ar {
+      display: block;
+      direction: rtl;
+      text-align: left;
+      color: #6f727a;
+      margin-top: 2px;
+    }
+    .submit-btn {
+      padding: 11px 24px;
+      background: var(--accent-dark);
+      border: 1px solid #333596;
+      border-radius: 6px;
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.15s ease;
+    }
+    .submit-btn:hover { background: var(--accent-dark-hover); }
+    .submit-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    /* Alert Message */
+    .msg {
+      margin-top: 14px;
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      display: none;
+    }
+    .msg.ok { display: block; background: rgba(34, 197, 94, 0.12); border: 1px solid var(--ok); color: var(--ok); }
+    .msg.err { display: block; background: rgba(68, 71, 239, 0.12); border: 1px solid var(--err); color: var(--err); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="header-left">
+        <div class="step-badge">1</div>
+        <h1>Character Identity</h1>
+      </div>
+      <div class="header-right">هوية الشخصية</div>
+    </div>
+
+    <form id="wlForm">
+      <!-- BASIC INFO -->
+      <div class="section-title">BASIC INFO</div>
+      <div class="grid-2">
+        <div class="field">
+          <div class="label-row">
+            <span class="label-en">Character Gender</span>
+            <span class="label-ar">جنس الشخصية</span>
+          </div>
+          <select name="gender" required>
+            <option value="Male - ذكر">Male — ذكر</option>
+            <option value="Female - أنثى">Female — أنثى</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <span class="label-en">Character Orientation</span>
+            <span class="label-ar">توجه الشخصية</span>
+          </div>
+          <select name="orientation" required>
+            <option value="Legal - قانوني">Legal — قانوني</option>
+            <option value="Illegal - غير قانوني">Illegal — غير قانوني</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <span class="label-en">First Name</span>
+            <span class="label-ar">الاسم الأول</span>
+          </div>
+          <input type="text" name="firstName" required placeholder="Marcus" />
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <span class="label-en">Last Name</span>
+            <span class="label-ar">الاسم العائلي</span>
+          </div>
+          <input type="text" name="lastName" required placeholder="Reeves" />
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <span class="label-en">Date of Birth</span>
+            <span class="label-ar">تاريخ الميلاد</span>
+          </div>
+          <input type="date" name="dob" required value="2000-05-05" />
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <span class="label-en">Nationality</span>
+            <span class="label-ar">الجنسية</span>
+          </div>
+          <select name="nationality" required>
+            <option value="American - أمريكي(ة)">American — أمريكي(ة)</option>
+            <option value="Moroccan - مغربي(ة)">Moroccan — مغربي(ة)</option>
+            <option value="Mexican - مكسيكي(ة)">Mexican — مكسيكي(ة)</option>
+            <option value="Spanish - إسباني(ة)">Spanish — إسباني(ة)</option>
+            <option value="French - فرنسي(ة)">French — فرنسي(ة)</option>
+            <option value="Other - أخرى">Other — أخرى</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <span class="label-en">Discord Username</span>
+            <span class="label-ar">اسمك في الديسكورد</span>
+          </div>
+          <input type="text" name="discordTag" required placeholder="YoTa"/>
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <span class="label-en">MTA Serial (F8 → serial)</span>
+            <span class="label-ar">سيريال اللعبة</span>
+          </div>
+          <input type="text" name="mtaSerial" required placeholder="32 characters serial..." />
+        </div>
+      </div>
+
+      <!-- PHYSICAL STATS -->
+      <div class="section-title">PHYSICAL STATS</div>
+
+      <div class="slider-group">
+        <div class="label-row">
+          <span class="label-en">Weight</span>
+          <span class="label-ar">الوزن</span>
+        </div>
+        <div class="slider-row">
+          <input type="range" id="weightRange" name="weight" min="45" max="150" value="82" />
+          <div class="stat-box"><strong id="weightVal">82</strong> <span>kg</span></div>
+        </div>
+      </div>
+
+      <div class="slider-group">
+        <div class="label-row">
+          <span class="label-en">Height</span>
+          <span class="label-ar">الطول</span>
+        </div>
+        <div class="slider-row">
+          <input type="range" id="heightRange" name="height" min="140" max="220" value="179" />
+          <div class="stat-box"><strong id="heightVal">179</strong> <span>cm</span></div>
+        </div>
+      </div>
+
+      <!-- CHARACTER STORY -->
+      <div class="section-title">CHARACTER STORY</div>
+      <div class="field">
+        <div class="label-row">
+          <span class="label-en">Backstory</span>
+          <span class="label-ar">قصة الشخصية</span>
+        </div>
+        <textarea
+          id="backstory"
+          name="backstory"
+          minlength="350"
+          maxlength="2000"
+          required
+          placeholder="Write your character's detailed backstory (350–2000 characters)..."
+        ></textarea>
+        <div id="charCounter" class="char-counter">0 / 2000</div>
+      </div>
+
+      <!-- FOOTER -->
+      <div class="footer">
+        <div class="footer-note">
+          ⓘ All fields are required. After applying, join our Discord server for the voice interview and check this page regularly for application updates.
+          <span class="ar">بعد تقديم الطلب، انضم إلى ديسكورد لإجراء المقابلة الصوتية وتحقق من هذه الصفحة بانتظام لمعرفة حالة طلبك.</span>
+        </div>
+        <button id="submitBtn" class="submit-btn" type="submit">→ Send Request</button>
+      </div>
+
+      <div id="msgBox" class="msg"></div>
+    </form>
+  </div>
+
+  <script>
+    const weightRange = document.getElementById('weightRange');
+    const weightVal = document.getElementById('weightVal');
+    const heightRange = document.getElementById('heightRange');
+    const heightVal = document.getElementById('heightVal');
+    const backstory = document.getElementById('backstory');
+    const charCounter = document.getElementById('charCounter');
+    const form = document.getElementById('wlForm');
+    const msgBox = document.getElementById('msgBox');
+    const submitBtn = document.getElementById('submitBtn');
+
+    function updateSliderFill(el) {
+      const min = Number(el.min);
+      const max = Number(el.max);
+      const val = Number(el.value);
+      const pct = ((val - min) / (max - min)) * 100;
+      el.style.background = `linear-gradient(to right, #3b82f6 ${pct}%, #2f2f35 ${pct}\%)`; }  weightRange.addEventListener('input', () => { weightVal.textContent = weightRange.value; updateSliderFill(weightRange); }); heightRange.addEventListener('input', () => { heightVal.textContent = heightRange.value; updateSliderFill(heightRange); }); updateSliderFill(weightRange); updateSliderFill(heightRange);  backstory.addEventListener('input', () => { const len = backstory.value.length; charCounter.textContent = `${len} / 2000`;
+      if (len >= 350 && len <= 2000) {
+        charCounter.className = 'char-counter valid';
+      } else {
+        charCounter.className = 'char-counter invalid';
+      }
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      msgBox.className = 'msg';
+      msgBox.textContent = '';
+
+      if (backstory.value.trim().length < 350) {
+        msgBox.className = 'msg err';
+        msgBox.textContent = 'قصة الشخصية خاص يكون فيها على الأقل 350 حرف.';
+        return;
+      }
+
+      submitBtn.disabled = true;
+      const fd = new FormData(form);
+      const payload = Object.fromEntries(fd.entries());
+
+      try {
+        const res = await fetch('/api/whitelist', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (data.ok) {
+          msgBox.className = 'msg ok';
+          msgBox.textContent = data.message;
+          form.reset();
+          weightVal.textContent = weightRange.value;
+          heightVal.textContent = heightRange.value;
+          updateSliderFill(weightRange);
+          updateSliderFill(heightRange);
+          charCounter.textContent = '0 / 2000';
+          charCounter.className = 'char-counter';
+        } else {
+          msgBox.className = 'msg err';
+          msgBox.textContent = data.error || 'وقع خطأ أثناء الإرسال.';
+        }
+      } catch {
+        msgBox.className = 'msg err';
+        msgBox.textContent = 'ما قدرش يتصل بالسيرفر.';
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
